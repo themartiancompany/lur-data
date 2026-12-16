@@ -29,7 +29,7 @@
 <div
    align="center">
   <a
-     href="lur.png">
+     href="https://lur.humaninstrumentalityproject.org">
     <img
        src="lur.png"
        width="500"
