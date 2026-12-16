@@ -81,6 +81,7 @@ build-html:
 	cp \
 	  -r \
 	  "COPYING" \
+	  "case-study" \
 	  $(MD_FILES) \
 	  $(RST_FILES) \
 	  *".html" \
@@ -98,6 +99,8 @@ build-html:
 	  build-html-md-$(HTML_GENERATOR); \
 	make \
 	  build-html-rst-$(HTML_GENERATOR); \
+	make \
+	  build-case-study-$(HTML_GENERATOR); \
 	cp \
 	  "build/README.html" \
 	  "build/index.html"; \
@@ -193,6 +196,82 @@ build-html-rst-pandoc:
 	      "$${PWD}/$${_file%.rst}.html"; \
 	done
 
+build-case-study-pandoc:
+
+	cd \
+	  "build/case-study"; \
+	for _file in "README.md"; do \
+	  _msg=( \
+	    "Processing $${_file}" \
+	  ); \
+	  echo \
+	    "$${_msg[*]}"; \
+	  sed \
+	    "s/.md)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  sed \
+	    "s/.rst)/.html)/g" \
+	    -i \
+	    "$${PWD}/$${_file}"; \
+	  cat \
+	    "$${PWD}/$${_file%.md}.tags" \
+	    "$${PWD}/$${_file}" > \
+	    "$${PWD}/$${_file%.md}.web.md"; \
+	  pandoc \
+	    --verbose \
+	    -s \
+	      "$${PWD}/$${_file%.md}.web.md" \
+	    -H \
+	      "$${PWD}/$${_file%.md}.tags.html" \
+	    -H \
+	      "dark-mode.html" \
+	    -V \
+	      title:"" \
+	    -o \
+	      "$${PWD}/$${_file%.md}.html"; \
+	done
+	for _test_case \
+	  in "chatgpt" \
+	     "gemini" \
+	     "grok"; do \
+	  cd \
+	    "$${_test_case}"; \
+	  for _file in "README.md"; do \
+	    _msg=( \
+	      "Processing $${_file}" \
+	    ); \
+	    echo \
+	      "$${_msg[*]}"; \
+	    sed \
+	      "s/.md)/.html)/g" \
+	      -i \
+	      "$${PWD}/$${_file}"; \
+	    sed \
+	      "s/.rst)/.html)/g" \
+	      -i \
+	      "$${PWD}/$${_file}"; \
+	    cat \
+	      "$${PWD}/$${_file%.md}.tags" \
+	      "$${PWD}/$${_file}" > \
+	      "$${PWD}/$${_file%.md}.web.md"; \
+	    pandoc \
+	      --verbose \
+	      -s \
+	        "$${PWD}/$${_file%.md}.web.md" \
+	      -H \
+	        "$${PWD}/$${_file%.md}.tags.html" \
+	      -H \
+	        "dark-mode.html" \
+	      -V \
+	        title:"" \
+	      -o \
+	        "$${PWD}/$${_file%.md}.html"; \
+	  done; \
+	  cd \
+	    ".."; \
+	done;
+
 build-gh-pages:
 
 	git \
@@ -230,6 +309,8 @@ build-gh-pages:
 	git \
 	  add \
 	    "COPYING" \
+	    "case-study/"*".html" \
+	    "case-study/"*"/"*".html" \
 	    *".png" \
 	    *".xcf" \
 	    *".html"; \
