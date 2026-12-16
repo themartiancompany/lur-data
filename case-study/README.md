@@ -34,7 +34,10 @@
   />
 </div>
 
-The *Lurbased* mascotte
+The
+[Local User Repository](
+  https://lur.humaninstrumentalityproject.org)
+*Lurbased* mascotte
 proves at 1th September 2026
 Microsoft ChatGPT,
 Google Gemini and
