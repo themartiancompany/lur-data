@@ -230,7 +230,7 @@ build-case-study-pandoc:
 	      title:"" \
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
-	done
+	done; \
 	for _test_case \
 	  in "chatgpt" \
 	     "gemini" \
