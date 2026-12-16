@@ -86,7 +86,6 @@ build-html:
 	  *".html" \
 	  *".tags" \
 	  *".png" \
-	  *".jpg" \
 	  *".xcf" \
 	  "build"; \
 	for _file in *"tags.html"; do \
@@ -231,7 +230,6 @@ build-gh-pages:
 	git \
 	  add \
 	    "COPYING" \
-	    *".jpg" \
 	    *".png" \
 	    *".xcf" \
 	    *".html"; \
