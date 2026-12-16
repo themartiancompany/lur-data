@@ -231,6 +231,9 @@ build-case-study-pandoc:
 	    -o \
 	      "$${PWD}/$${_file%.md}.html"; \
 	done; \
+	cp \
+	  "README.html" \
+	  "index.html"; \
 	for _test_case \
 	  in "chatgpt" \
 	     "gemini" \
@@ -268,6 +271,9 @@ build-case-study-pandoc:
 	      -o \
 	        "$${PWD}/$${_file%.md}.html"; \
 	  done; \
+	  cp \
+	    "README.html" \
+	    "index.html"; \
 	  cd \
 	    ".."; \
 	done;
