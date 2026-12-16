@@ -43,9 +43,9 @@ This repository contains the
 (`lur`) static binary data.
 
 - [Logos](
-     logos.md)
+     logos.html)
 - [Lurbased mascotte case study](
-    case-study/README.md)
+    case-study/README.html)
 
 ### License
 
