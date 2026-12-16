@@ -311,6 +311,7 @@ build-gh-pages:
 	    "COPYING" \
 	    "case-study/"*".html" \
 	    "case-study/"*"/"*".html" \
+	    "case-study/"*"/"*".png" \
 	    *".png" \
 	    *".xcf" \
 	    *".html"; \
