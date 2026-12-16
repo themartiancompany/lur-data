@@ -225,7 +225,7 @@ build-case-study-pandoc:
 	    -H \
 	      "$${PWD}/$${_file%.md}.tags.html" \
 	    -H \
-	      "dark-mode.html" \
+	      "../dark-mode.html" \
 	    -V \
 	      title:"" \
 	    -o \
@@ -262,7 +262,7 @@ build-case-study-pandoc:
 	      -H \
 	        "$${PWD}/$${_file%.md}.tags.html" \
 	      -H \
-	        "dark-mode.html" \
+	        "../../dark-mode.html" \
 	      -V \
 	        title:"" \
 	      -o \
