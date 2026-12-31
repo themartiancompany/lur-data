@@ -43,12 +43,14 @@ This repository contains the
 (`lur`) static binary data.
 
 - [Logos](
-     logos.html)
+     logos.md)
 - [Lurbased mascotte case study](
-    case-study/README.html)
+    case-study/README.md)
 
 ### License
 
 The Local User Repository is written
 and developed by Pellegrino Prevete and released under the
-terms of the GNU Affero General Public License version 3.
+terms of the
+[GNU Affero General Public License version 3](
+  COPYING).
